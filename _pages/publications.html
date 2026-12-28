@@ -126,7 +126,7 @@ html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
           <p class="pub-venue">{{ post.venue | escape }}</p>
           <p class="pub-idea">{{ post.key_idea | escape }}</p>
           <p class="pub-words">{{ post.keywords | join: ", " }}</p>
-          <div class="pub-links">{% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}{% if post.bibtex %}<button type="button" class="pub-cite" aria-expanded="false">Cite</button>{% endif %}</div>
+          <div class="pub-links">{% if post.paperurl %}<a href="{{ post.paperurl }}">{{ post.linktext | default: "Paper" }}</a>{% endif %}{% if post.bibtex %}<button type="button" class="pub-cite" aria-expanded="false">Cite</button>{% endif %}</div>
           {% if post.bibtex %}<div class="pub-bib" hidden><pre>{{ post.bibtex | escape }}</pre><button type="button" class="pub-copy">Copy BibTeX</button></div>{% endif %}
         </div>
       </details>

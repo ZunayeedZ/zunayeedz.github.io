@@ -1,5 +1,5 @@
 ---
-title: "Towards Intelligent and Resilient GNSS Cybersecurity for Aviation: A Cross-Layer AI Framework"
+title: "Towards Mission-Impact-Aware GNSS Cybersecurity for Aviation: A Distributed Multi-Agent Reinforcement Learning Framework"
 collection: publications
 category: posters
 permalink: /publication/2026-snas-poster
@@ -11,9 +11,12 @@ paperurl: "https://snascholars.org/snas2026-our-best-conference-yet/"
 linktext: "Award announcement"
 authors:
   - "Zunayeed Bin Zahir"
-key_idea: "A cross-layer AI framework for making GNSS in aviation more resilient to cyber threats."
+  - "Antonio Ferreira Crespo"
+  - "Alexandre B. Barreto"
+key_idea: "A proposed framework in which multiple aircraft share partial observations to detect GNSS interference and learn coordinated responses that minimize mission impact, building on the AeroShield testbed."
 keywords:
   - "GNSS Security"
+  - "Multi-Agent Reinforcement Learning"
+  - "Distributed Detection"
   - "Aviation Cybersecurity"
-  - "Artificial Intelligence"
 ---

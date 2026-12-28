@@ -3,34 +3,101 @@ layout: archive
 title: "Publications"
 permalink: /publications/
 author_profile: true
+
+# Edit these by hand when they change. The paper counts update themselves.
+citations: "200+"
+awards: "2"
+scholar: "https://scholar.google.com/citations?user=F49-xfAAAAAJ&hl=en"
+
+# Order of the sections on the page
+sections:
+  - category: manuscripts
+    heading: "Journal Articles"
+  - category: conferences
+    heading: "Conference Papers"
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
+<style>
+.pubs { --ink: #111; --soft: #55595f; --line: #dfe3e8; --card: #fff; --tint: #eef2ff; --num: #2563eb; --bar: #16a34a; color: var(--ink); }
+html[data-theme="dark"] .pubs { --ink: #f4f4f5; --soft: #c3c7cd; --line: #4a4f57; --card: rgba(255,255,255,.04); --tint: rgba(255,255,255,.12); --num: #8ab4ff; --bar: #4ade80; }
+.archive > .page__title { color: #111; }
+html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
+.pubs p { margin: 0; }
+.pubs .pubs-intro { font-size: 1em; line-height: 1.6; color: var(--soft); margin: 0 0 1.4em; }
+.pubs .pubs-intro a { color: var(--ink); font-weight: 600; }
+.pubs-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8em; margin-bottom: 2.2em; }
+.pubs-stat { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: .8em 1em; }
+.pubs-stat strong { display: block; font-size: 1.7em; line-height: 1.2; color: var(--num); }
+.pubs-stat span { font-size: .72em; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+.pubs h2.pubs-section { font-size: 1.35em; color: var(--ink); margin: 1.6em 0 0; padding: 0; border: 0; }
+.pubs h3.pubs-year { font-size: 1.05em; color: var(--ink); margin: 1.1em 0 .8em; padding-bottom: .35em; border-bottom: 1px solid var(--line); }
+.pub { border: 1px solid var(--line); border-left: 4px solid var(--bar); border-radius: 8px; background: var(--card); padding: 1.1em 1.3em; margin: 0 0 1.1em; }
+.pub-top, .pub-tags, .pub-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
+.pub-badge { font-size: .7em; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink); background: var(--tint); border-radius: 5px; padding: .3em .7em; }
+.pub-award { font-size: .78em; font-weight: 600; color: var(--ink); }
+.pubs h4.pub-title { font-size: 1.05em; line-height: 1.4; color: var(--ink); margin: .6em 0 .4em; }
+.pub .pub-authors { font-size: .85em; line-height: 1.5; color: var(--ink); }
+.pub .pub-venue { font-size: .85em; line-height: 1.5; color: var(--soft); margin: .4em 0 .6em; }
+.pub-venue b { color: var(--bar); font-weight: 400; margin-right: .3em; }
+.pub .pub-idea { font-size: .9em; line-height: 1.55; color: var(--ink); margin-bottom: .8em; }
+.pub-tags span { font-size: .7em; color: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: .2em .6em; }
+.pub-links { margin-top: .9em; }
+.pub-links a, .pub-links button, .pub-bib button { font: inherit; font-size: .8em; line-height: 1.4; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .4em .9em; cursor: pointer; text-decoration: none; }
+.pub-links a:hover, .pub-links button:hover, .pub-bib button:hover { border-color: var(--ink); text-decoration: none; }
+.pub-bib { margin-top: .8em; }
+.pub-bib pre { font-size: .7em; line-height: 1.5; color: var(--ink); background: var(--tint); border: 0; border-radius: 6px; padding: 1em; margin: 0 0 .6em; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .pubs-stats { grid-template-columns: repeat(2, 1fr); } .pub { padding: 1em; } }
+</style>
 
-{% include base_path %}
+{% assign journal_papers = site.publications | where: "category", "manuscripts" %}
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
+<div class="pubs">
+  <p class="pubs-intro">Peer-reviewed research published with IEEE, Springer, and MDPI, among others. For the full, up-to-date record, visit <a href="{{ page.scholar }}">Google Scholar</a>.</p>
+
+  <div class="pubs-stats">
+    <div class="pubs-stat"><strong>{{ site.publications | size }}</strong><span>Publications</span></div>
+    <div class="pubs-stat"><strong>{{ journal_papers | size }}</strong><span>Journal Articles</span></div>
+    <div class="pubs-stat"><strong>{{ page.citations }}</strong><span>Citations</span></div>
+    <div class="pubs-stat"><strong>{{ page.awards }}</strong><span>Awards</span></div>
+  </div>
+
+  {% for section in page.sections %}
+    <h2 class="pubs-section">{{ section.heading }}</h2>
+    {% assign shown_year = "" %}
     {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
+      {% if post.category == section.category %}
+        {% assign year = post.date | date: "%Y" %}
+        {% if year != shown_year %}
+          <h3 class="pubs-year">{{ year }}</h3>
+          {% assign shown_year = year %}
+        {% endif %}
+        <div class="pub">
+          <div class="pub-top"><span class="pub-badge">{{ post.badge }}</span>{% if post.award %}<span class="pub-award">🏆 {{ post.award }}</span>{% endif %}</div>
+          <h4 class="pub-title">{{ post.title | escape }}</h4>
+          <p class="pub-authors">{% for name in post.authors %}{% if name == site.author.name or name == "Zunayeed Bin Zahir" %}<strong>{{ name }}</strong>{% else %}{{ name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+          <p class="pub-venue"><b>↳</b>{{ post.venue | escape }}</p>
+          <p class="pub-idea">{{ post.key_idea | escape }}</p>
+          <div class="pub-tags">{% for word in post.keywords %}<span>{{ word }}</span>{% endfor %}</div>
+          <div class="pub-links">{% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}<button type="button" class="pub-cite" aria-expanded="false">Cite</button></div>
+          <div class="pub-bib" hidden><pre>{{ post.bibtex | escape }}</pre><button type="button" class="pub-copy">Copy BibTeX</button></div>
+        </div>
       {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
     {% endfor %}
   {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
+</div>
 
-
-
+<script>
+document.querySelectorAll(".pub").forEach(function (card) {
+  var cite = card.querySelector(".pub-cite"), box = card.querySelector(".pub-bib"), copy = card.querySelector(".pub-copy");
+  cite.addEventListener("click", function () {
+    box.hidden = !box.hidden;
+    cite.setAttribute("aria-expanded", String(!box.hidden));
+  });
+  copy.addEventListener("click", function () {
+    navigator.clipboard.writeText(box.querySelector("pre").textContent.trim()).then(function () {
+      copy.textContent = "Copied";
+      setTimeout(function () { copy.textContent = "Copy BibTeX"; }, 1500);
+    });
+  });
+});
+</script>

@@ -3,10 +3,192 @@ layout: archive
 title: "Teaching"
 permalink: /teaching/
 author_profile: true
+
+# EDIT THE CONTENT HERE. The page builds itself from the lists below.
+intro: "I have taught, assisted, and mentored students in electrical engineering, computer engineering, cybersecurity, and mathematics since 2012, including four years as a full course lecturer."
+
+highlights:
+  - label: "Senior design teams supervised"
+    value: "80+"
+  - label: "Students supported at GMU"
+    value: "220+"
+
+sections:
+  - heading: "University Teaching"
+    items:
+      - years: "2025 to now"
+        role: "Graduate Teaching Assistant"
+        place: "George Mason University"
+        where: "Fairfax, VA"
+        summary: "Lead in-person and online labs, hold weekly office hours, and support capstone teams from sponsor progress reports through design reviews."
+        courses: ["CYSE 411: Secure Software Engineering", "CYSE 493: Senior Advanced Design Project II"]
+      - years: "2021 to 2022"
+        role: "Graduate Teaching Assistant"
+        place: "University at Albany, State University of New York"
+        where: "Albany, NY"
+        summary: "Ran tutorials, discussions, and lab sessions, held office hours, and helped prepare and grade course materials."
+        courses: ["Precalculus", "Calculus 1, 2, 3", "Differential Equations", "Linear Algebra", "Probability Theory", "Electromagnetic Fields", "Introduction to ECE", "Circuits"]
+      - years: "2017 to 2021"
+        role: "Lecturer"
+        place: "North South University, Department of Electrical and Computer Engineering"
+        where: "Dhaka, Bangladesh"
+        summary: "Taught undergraduate courses and developed their syllabi, labs, and exams. Supervised 80+ senior design teams and 13 to 15 undergraduate research groups, several of which led to peer-reviewed publications, and contributed to ABET accreditation."
+        courses: ["Electrical Circuits I and II", "Analog Electronics", "Signals & Systems", "Data Communication and Networks", "Digital Logic Design", "Junior Design", "Senior Design", "Directed Research"]
+      - years: "2015 to 2016"
+        role: "Graduate Student Assistant"
+        place: "University at Buffalo, State University of New York"
+        where: "Buffalo, NY"
+        summary: "Tutored students individually and in groups on coursework, projects, and exam preparation."
+        courses: ["Calculus 1, 2, 3, 4", "Physics", "Chemistry"]
+      - years: "2012 to 2013"
+        role: "Undergraduate Teaching Assistant"
+        place: "North South University"
+        where: "Dhaka, Bangladesh"
+        summary: "Assisted in the full calculus sequence, from limits and derivatives to multivariable calculus and vector analysis."
+        courses: ["Calculus and Analytic Geometry I, II, III, IV"]
+
+  - heading: "Mentoring and Advising"
+    items:
+      - years: "2026 to 2027"
+        role: "Technical Mentor (SME), Senior Design Capstone"
+        place: "George Mason University, Department of Cyber Security Engineering"
+        where: "Fairfax, VA"
+        summary: "Mentoring a team of five students through Fall 2026 and Spring 2027 as they extend AeroShield, a software-defined GNSS cybersecurity testbed for aviation. The team is containerizing the platform, automating jamming and spoofing experiments, and building analytics that generate labeled datasets for future research."
+        courses: ["CYSE 492: Senior Advanced Design Project I", "CYSE 493: Senior Advanced Design Project II"]
+        link: "https://catalog.gmu.edu/courses/cyse/"
+        linktext: "Course catalog"
+      - years: "2018 to 2021"
+        role: "Faculty Advisor, Computer Engineering Club"
+        place: "North South University"
+        where: "Dhaka, Bangladesh"
+        summary: "Guided student leaders in running workshops, seminars, programming competitions, and hackathons, and advised members on projects and careers."
+      - years: "2018"
+        role: "Faculty Sponsor, ACM Student Chapter"
+        place: "North South University"
+        where: "Dhaka, Bangladesh"
+        summary: "Supported the launch of the chapter and mentored students in organizing coding competitions and guest lectures."
+      - years: "2017 to 2021"
+        role: "Student Mentor"
+        place: "North South University"
+        where: "Dhaka, Bangladesh"
+        summary: "Supervised more than 200 students over four years. Former students include a lecturer at North South University and Ph.D. students at UIUC and the University of Manitoba."
+
+  - heading: "Tutoring"
+    items:
+      - years: "2025 to now"
+        role: "STEM and Test Preparation Tutor"
+        place: "Tutoring Club of McLean"
+        where: "McLean, VA"
+        summary: "Teach 45 to 50 middle and high school students each week, one-on-one and in small groups."
+        courses: ["Algebra I and II", "Precalculus", "Calculus AB and BC", "AP Chemistry", "AP Physics", "SAT and ACT"]
+
+evaluations_note: "Average student ratings at North South University, Fall 2020 to Summer 2021, on a 5-point scale."
+evaluations:
+  - ["Electrical Circuits I", "Summer 2021", "4.76", "4.41"]
+  - ["Signals & Systems", "Summer 2021", "4.83", "4.37"]
+  - ["Senior Design", "Summer 2021", "4.70", "4.70"]
+  - ["Junior Design", "Summer 2021", "4.55", "4.01"]
+  - ["Electrical Circuits I", "Spring 2021", "4.62", "4.26"]
+  - ["Signals & Systems", "Spring 2021", "4.53", "4.22"]
+  - ["Senior Design", "Spring 2021", "4.60", "4.46"]
+  - ["Directed Research", "Spring 2021", "4.50", "4.50"]
+  - ["Electrical Circuits II", "Fall 2020", "4.46", "4.32"]
 ---
 
-{% include base_path %}
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&display=swap");
+/* COLORS: --accent is the maroon, --open is the background of an opened row */
+.teach { --accent: #5c1010; --open: #faf5f4; --ink: #111; --soft: #55595f; --line: #dfe2e5; --serif: Gelasio, Georgia, "Times New Roman", serif; color: var(--ink); }
+html[data-theme="dark"] .teach { --accent: #f0a8a0; --open: rgba(255,255,255,.07); --ink: #f4f4f5; --soft: #c3c7cd; --line: #4a4f57; }
+.archive > .page__title { font-family: Gelasio, Georgia, "Times New Roman", serif; font-weight: 400; font-size: 2.3em; line-height: 1.15; color: #111; }
+html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
+.teach p, .teach dl, .teach dd, .teach dt { margin: 0; padding: 0; }
+/* TOP */
+.teach-head { display: grid; grid-template-columns: 1fr 300px; gap: 3em; align-items: start; }
+.teach .teach-intro { font-size: 1em; line-height: 1.6; color: var(--soft); }
+.teach .teach-stats { margin-top: -3.2em; }
+.teach-stats div { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: .25em 0; border-bottom: 1px solid var(--line); }
+.teach .teach-stats dt { font-size: .85em; font-weight: 400; color: var(--soft); }
+.teach .teach-stats dd { font-family: var(--serif); font-size: 1.35em; color: var(--accent); white-space: nowrap; }
+/* SECTION HEADINGS */
+.teach h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5em; color: var(--ink); margin: 1.7em 0 0; padding: 0 0 .35em; border-bottom: 2px solid var(--ink); }
+/* ONE ROW */
+.role { border-bottom: 1px solid var(--line); }
+.role[open] { background: var(--open); }
+.role summary { display: grid; grid-template-columns: 6.6em 1fr 9em 1.2em; gap: .9em; padding: .95em .8em; cursor: pointer; list-style: none; }
+.role summary::-webkit-details-marker { display: none; }
+.role summary:hover { background: var(--open); }
+.role summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.role-years { font-size: .85em; line-height: 1.8; color: var(--soft); }
+.teach h3 { font-family: var(--serif); font-weight: 700; font-size: 1.1em; line-height: 1.38; color: var(--ink); margin: 0 0 .15em; }
+.role .role-place { font-size: .87em; line-height: 1.5; color: var(--soft); }
+.role-where { font-size: .85em; line-height: 1.6; text-align: right; }
+.role-sign { font-size: 1.25em; line-height: 1.2; text-align: center; color: var(--accent); }
+.role-sign::before { content: "+"; }
+.role[open] .role-sign::before { content: "\2212"; }
+.role-more { padding: 0 11.6em 1.2em 8.3em; }
+.role .role-summary { font-size: .95em; line-height: 1.55; }
+.role .role-courses { font-size: .87em; line-height: 1.55; color: var(--soft); margin-top: .5em; }
+.role-courses strong { color: var(--accent); font-weight: 600; }
+.role .role-link { font-size: .87em; margin-top: .5em; }
+.role-link a { color: var(--ink); }
+.role-link a:hover { color: var(--accent); }
+/* EVALUATIONS */
+.teach .eval-note { font-size: .87em; color: var(--soft); margin: .8em 0 .4em; }
+.teach table.evals { display: table; width: 100%; border-collapse: collapse; border: 0; font-size: .9em; margin: 0; }
+.teach .evals th, .teach .evals td { text-align: left; padding: .5em .8em; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); }
+.teach .evals thead, .teach .evals tr { background: none; }
+.teach .evals th { font-size: .87em; font-weight: 600; color: var(--soft); }
+.teach .evals th:nth-child(n+3), .teach .evals td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+.teach .evals td:nth-child(3) { color: var(--accent); font-weight: 600; }
+/* PHONES */
+@media (max-width: 700px) {
+  .teach-head { grid-template-columns: 1fr; gap: 1.2em; }
+  .teach .teach-stats { margin-top: 0; }
+  .role summary { grid-template-columns: 1fr 1.2em; gap: .2em .8em; padding: .9em .4em; }
+  .role-years { grid-column: 1; grid-row: 1; }
+  .role-main { grid-column: 1; grid-row: 2; }
+  .role-where { grid-column: 1; grid-row: 3; text-align: left; }
+  .role-sign { grid-column: 2; grid-row: 1; }
+  .role-more { padding: 0 .4em 1.1em; }
+  .teach .evals th, .teach .evals td { padding: .5em .3em; }
+}
+</style>
 
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="teach">
+  <div class="teach-head">
+    <p class="teach-intro">{{ page.intro }}</p>
+    <dl class="teach-stats">
+      {% for h in page.highlights %}<div><dt>{{ h.label }}</dt><dd>{{ h.value }}</dd></div>{% endfor %}
+    </dl>
+  </div>
+
+  {% for section in page.sections %}
+    <h2>{{ section.heading }}</h2>
+    {% for item in section.items %}
+      <details class="role">
+        <summary>
+          <span class="role-years">{{ item.years }}</span>
+          <div class="role-main">
+            <h3>{{ item.role | escape }}</h3>
+            <p class="role-place">{{ item.place | escape }}</p>
+          </div>
+          <div class="role-where">{{ item.where }}</div>
+          <span class="role-sign" aria-hidden="true"></span>
+        </summary>
+        <div class="role-more">
+          <p class="role-summary">{{ item.summary | escape }}</p>
+          {% if item.courses %}<p class="role-courses"><strong>Courses:</strong> {{ item.courses | join: ", " | escape }}</p>{% endif %}
+          {% if item.link %}<p class="role-link"><a href="{{ item.link }}">{{ item.linktext }}</a></p>{% endif %}
+        </div>
+      </details>
+    {% endfor %}
+  {% endfor %}
+
+  <h2>Student Evaluations</h2>
+  <p class="eval-note">{{ page.evaluations_note }}</p>
+  <table class="evals">
+    <thead><tr><th>Course</th><th>Semester</th><th>Instructor</th><th>Course rating</th></tr></thead>
+    <tbody>{% for row in page.evaluations %}<tr><td>{{ row[0] | escape }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>

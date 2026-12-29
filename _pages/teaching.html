@@ -5,13 +5,13 @@ permalink: /teaching/
 author_profile: true
 
 # EDIT THE CONTENT HERE. The page builds itself from the lists below.
-intro: "I have taught, assisted, and mentored students in electrical engineering, computer engineering, cybersecurity, and mathematics since 2012, including four years as a full course lecturer."
+intro: "I have taught, assisted, and mentored students in electrical engineering, computer engineering, cybersecurity, and mathematics since 2012, including four years as a full-time lecturer."
 
 highlights:
   - label: "Senior design teams supervised"
     value: "80+"
-  - label: "Students supported at GMU"
-    value: "220+"
+  - label: "Students mentored & supervised"
+    value: "2000+"
 
 sections:
   - heading: "University Teaching"
@@ -27,25 +27,25 @@ sections:
         place: "University at Albany, State University of New York"
         where: "Albany, NY"
         summary: "Ran tutorials, discussions, and lab sessions, held office hours, and helped prepare and grade course materials."
-        courses: ["Precalculus", "Calculus 1, 2, 3", "Differential Equations", "Linear Algebra", "Probability Theory", "Electromagnetic Fields", "Introduction to ECE", "Circuits"]
+        courses: ["Electromagnetic Fields", "Introduction to ECE", "Circuits"]
       - years: "2017 to 2021"
         role: "Lecturer"
         place: "North South University, Department of Electrical and Computer Engineering"
         where: "Dhaka, Bangladesh"
-        summary: "Taught undergraduate courses and developed their syllabi, labs, and exams. Supervised 80+ senior design teams and 13 to 15 undergraduate research groups, several of which led to peer-reviewed publications, and contributed to ABET accreditation."
+        summary: "Taught undergraduate courses and developed their course curriculum, assignments, labs, and exams. Supervised 80+ senior design teams and 13 to 15 undergraduate research groups, several of which led to peer-reviewed publications; developed and prepared program outcomes and contributed to the preparation of ABET accreditation."
         courses: ["Electrical Circuits I and II", "Analog Electronics", "Signals & Systems", "Data Communication and Networks", "Digital Logic Design", "Junior Design", "Senior Design", "Directed Research"]
       - years: "2015 to 2016"
         role: "Graduate Student Assistant"
         place: "University at Buffalo, State University of New York"
         where: "Buffalo, NY"
         summary: "Tutored students individually and in groups on coursework, projects, and exam preparation."
-        courses: ["Calculus 1, 2, 3, 4", "Physics", "Chemistry"]
+        courses: ["Precalculus", "Calculus 1, 2, 3, 4", "Differential Equations", "Linear Algebra", "Probability Theory", "Physics", "Chemistry"]
       - years: "2012 to 2013"
         role: "Undergraduate Teaching Assistant"
         place: "North South University"
         where: "Dhaka, Bangladesh"
         summary: "Assisted in the full calculus sequence, from limits and derivatives to multivariable calculus and vector analysis."
-        courses: ["Calculus and Analytic Geometry I, II, III, IV"]
+        courses: ["Calculus and Analytic Geometry I (Differential Calculus), II (Integral Calculus), III (Multivariable/Vector Calculus)"]
 
   - heading: "Mentoring and Advising"
     items:
@@ -61,25 +61,30 @@ sections:
         role: "Faculty Advisor, Computer Engineering Club"
         place: "North South University"
         where: "Dhaka, Bangladesh"
-        summary: "Guided student leaders in running workshops, seminars, programming competitions, and hackathons, and advised members on projects and careers."
+        summary: "Guided student leaders in running workshops, seminars, programming competitions, hackathons, RoboQuest (a robotics competition where student-programmed robots faced off in combat and soccer matches) and advised members on projects and careers."
+        press:
+          - name: "The Daily Star (2019)"
+            url: "https://www.thedailystar.net/star-youth/news/cybernauts-2019-north-south-university-1797337"
+          - name: "NSU ECE Department (2018)"
+            url: "https://ece.northsouth.edu/roboquest-v1-0/"
       - years: "2018"
         role: "Faculty Sponsor, ACM Student Chapter"
         place: "North South University"
         where: "Dhaka, Bangladesh"
-        summary: "Supported the launch of the chapter and mentored students in organizing coding competitions and guest lectures."
-      - years: "2017 to 2021"
-        role: "Student Mentor"
-        place: "North South University"
-        where: "Dhaka, Bangladesh"
-        summary: "Supervised more than 200 students over four years. Former students include a lecturer at North South University and Ph.D. students at UIUC and the University of Manitoba."
-
+        summary: "Mentored student leaders in organizing coding competitions, guest lectures, the Innovation Challenge, and the first Technovation, a national technology festival with over 800 contestants from 37 universities."
+        press:
+          - name: "Dhaka Tribune (2018)"
+            url: "https://www.dhakatribune.com/business/143733/winners-of-nsu-acm-sc-innovation-challenge-season"
+          - name: "The Daily Star (2018)"
+            url: "https://www.thedailystar.net/shout/bulletin-board/nsu-acm-students-chapter-organises-innovation-challenge-season-4-1567750"
+      
   - heading: "Tutoring"
     items:
       - years: "2025 to now"
         role: "STEM and Test Preparation Tutor"
         place: "Tutoring Club of McLean"
         where: "McLean, VA"
-        summary: "Teach 45 to 50 middle and high school students each week, one-on-one and in small groups."
+        summary: "Teach 45 to 50 high school students each week for STEM subjects and SAT/ACT test preparations."
         courses: ["Algebra I and II", "Precalculus", "Calculus AB and BC", "AP Chemistry", "AP Physics", "SAT and ACT"]
 
 evaluations_note: "Average student ratings at North South University, Fall 2020 to Summer 2021, on a 5-point scale."
@@ -180,6 +185,7 @@ html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
           <p class="role-summary">{{ item.summary | escape }}</p>
           {% if item.courses %}<p class="role-courses"><strong>Courses:</strong> {{ item.courses | join: ", " | escape }}</p>{% endif %}
           {% if item.link %}<p class="role-link"><a href="{{ item.link }}">{{ item.linktext }}</a></p>{% endif %}
+          {% if item.press %}<p class="role-link">In the news: {% for p in item.press %}<a href="{{ p.url }}">{{ p.name }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</p>{% endif %}
         </div>
       </details>
     {% endfor %}

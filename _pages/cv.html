@@ -1,1 +1,88 @@
+---
+layout: archive
+title: "CV"
+permalink: /cv/
+author_profile: true
+redirect_from:
+  - /resume
+
+# The PDF lives in the "files" folder. Upload a new one with the same name to update it.
+pdf: "/files/Zunayeed_Zahir_CV.pdf"
+updated: "December 2026"
+
+sections:
+  - heading: "Education"
+    items:
+      - years: "2025 to now"
+        title: "Ph.D., Cybersecurity Engineering"
+        detail: "George Mason University. Research: trustworthy multi-agent AI for GNSS cybersecurity in aviation. Passed comprehensive exam, December 2026."
+      - years: "2022 to 2024"
+        title: "M.S., Computer Engineering"
+        detail: "George Mason University"
+      - years: "2015 to 2016"
+        title: "M.S., Electrical Engineering"
+        detail: "University at Buffalo, State University of New York"
+      - years: "2010 to 2014"
+        title: "B.S., Electrical and Electronic Engineering"
+        detail: "North South University, Magna Cum Laude"
+  - heading: "Research and Industry Experience"
+    items:
+      - years: "2025 to now"
+        title: "Doctoral Researcher"
+        detail: "Department of Cyber Security Engineering, George Mason University"
+      - years: "2025"
+        title: "Data Science Researcher (Volunteer)"
+        detail: "Community Informatics Lab, George Mason University"
+      - years: "2022 to 2024"
+        title: "Graduate Research Assistant"
+        detail: "Wireless Innovation and Cybersecurity Lab, George Mason University"
+      - years: "2016 to 2017"
+        title: "Software Engineer"
+        detail: "SWIFT, Manassas, VA"
+  - heading: "Awards"
+    items:
+      - years: "2026"
+        title: "Best Poster Award"
+        detail: "5th SNAS Interdisciplinary Research Conference"
+      - years: "2026"
+        title: "Best of Session Award"
+        detail: "45th Digital Avionics Systems Conference (DASC)"
+---
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Gelasio:wght@400;700&display=swap");
+.cv { --accent: #5c1010; --ink: #111; --soft: #55595f; --line: #dfe2e5; --serif: Gelasio, Georgia, "Times New Roman", serif; color: var(--ink); }
+html[data-theme="dark"] .cv { --accent: #f0a8a0; --ink: #f4f4f5; --soft: #c3c7cd; --line: #4a4f57; }
+.archive > .page__title { font-family: Gelasio, Georgia, "Times New Roman", serif; font-weight: 400; font-size: 2.3em; line-height: 1.15; color: #111; }
+html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
+.cv p { margin: 0; }
+.cv .cv-intro { line-height: 1.6; color: var(--soft); }
+.cv .cv-intro a { color: var(--ink); }
+.cv .cv-get { margin-top: 1.1em; font-size: .87em; color: var(--soft); }
+.cv .cv-get a { display: inline-block; margin-right: .8em; padding: .55em 1.1em; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.cv .cv-get a:hover { text-decoration: underline; }
+.cv h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5em; color: var(--ink); margin: 1.7em 0 0; padding: 0 0 .35em; border-bottom: 2px solid var(--ink); }
+.cv-row { display: grid; grid-template-columns: 6.6em 1fr; gap: .9em; padding: .8em; border-bottom: 1px solid var(--line); }
+.cv-years { font-size: .85em; line-height: 1.8; color: var(--soft); }
+.cv h3 { font-family: var(--serif); font-weight: 700; font-size: 1.1em; line-height: 1.38; color: var(--ink); margin: 0 0 .15em; }
+.cv .cv-detail { font-size: .87em; line-height: 1.5; color: var(--soft); }
+@media (max-width: 700px) { .cv-row { grid-template-columns: 1fr; gap: .1em; padding: .8em .4em; } }
+</style>
+
+<div class="cv">
+  <p class="cv-intro">A short overview is below, and the PDF has the full details. See also my <a href="/publications/">publications</a> and <a href="/teaching/">teaching</a>.</p>
+  <p class="cv-get"><a href="{{ page.pdf }}">Download CV (PDF)</a> Updated {{ page.updated }}</p>
+  {% for section in page.sections %}
+    <h2>{{ section.heading }}</h2>
+    {% for item in section.items %}
+      <div class="cv-row">
+        <span class="cv-years">{{ item.years }}</span>
+        <div>
+          <h3>{{ item.title | escape }}</h3>
+          <p class="cv-detail">{{ item.detail | escape }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  {% endfor %}
+</div>
 

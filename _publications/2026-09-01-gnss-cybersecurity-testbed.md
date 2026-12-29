@@ -7,7 +7,7 @@ date: 2026-09-01
 badge: "DASC 2026"
 venue: "2026 AIAA DATC/IEEE 45th Digital Avionics Systems Conference (DASC)"
 award: "Best of Session Award"
-paperurl:   # paste the paper link here, in quotes
+paperurl: "https://ieeexplore.ieee.org/document/11788014"
 authors:
   - "Zunayeed Bin Zahir"
   - "Antonio Ferreira Crespo"

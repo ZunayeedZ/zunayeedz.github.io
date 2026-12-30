@@ -6,7 +6,7 @@ permalink: /publication/2022-ml-network-intrusion-detection
 date: 2022-02-01
 badge: "JAIT 2022"
 venue: "Journal of Advances in Information Technology, 13(1), 36-44"
-paperurl: "https://www.jait.us/uploadfile/2021/1231/20211231051110778.pdf"
+paperurl: "/files/pranto2022-anomaly-detection.pdf"
 authors:
   - "Md. Badiuzzaman Pranto"
   - "Md. Hasibul Alam Ratul"

@@ -6,7 +6,7 @@ permalink: /publication/2019-icu-health-recommender
 date: 2019-10-21
 badge: "MIWAI 2019"
 venue: "Multi-disciplinary Trends in Artificial Intelligence (MIWAI 2019), Springer"
-paperurl: "https://www.researchgate.net/publication/337060259_Content-Based_Health_Recommender_System_for_ICU_Patient"
+paperurl: "https://doi.org/10.1007/978-3-030-33709-4_20"
 authors:
   - "Asif Ahmed Neloy"
   - "Muhammad Shafayat Oshman"

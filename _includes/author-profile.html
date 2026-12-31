@@ -5,6 +5,9 @@
 {% endif %}
 
 <style style="display: none">
+/* PHOTO FRAME: rectangle that shows the whole photo, with slightly rounded corners.
+   For a square, change "auto" to "1 / 1". For sharp corners, change 8px to 0. */
+.sidebar .author__avatar img { aspect-ratio: auto; border-radius: 8px; object-fit: cover; object-position: top; }
 /* Keeps the longer lines, such as the email addresses, from being cut off on narrower screens */
 @media (min-width: 925px) and (max-width: 1279px) {
   .sidebar .author__urls li, .sidebar .author__urls a { font-size: 11px; }

@@ -50,7 +50,7 @@ html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
 /* SECTION HEADINGS */
 .pubs h2 { font-family: var(--serif); font-weight: 400; font-size: 1.5em; color: var(--ink); margin: 1.7em 0 0; padding: 0 0 .35em; border-bottom: 2px solid var(--ink); }
 /* ONE PAPER */
-.pub { border-bottom: 1px solid var(--line); }
+.pub { border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
 .pub[open] { background: var(--open); }
 .pub summary { display: grid; grid-template-columns: 3.4em 1fr 9em 1.2em; gap: .9em; padding: .95em .8em; cursor: pointer; list-style: none; }
 .pub summary::-webkit-details-marker { display: none; }
@@ -112,7 +112,7 @@ html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
           {% if post.venue contains rule.match %}{% assign publisher = rule.name %}{% break %}{% endif %}
         {% endfor %}
       {% endunless %}
-      <details class="pub">
+      <details class="pub" id="{{ post.permalink | split: "/" | last }}">
         <summary>
           <span class="pub-year">{{ post.date | date: "%Y" }}</span>
           <div class="pub-main">
@@ -136,6 +136,13 @@ html[data-theme="dark"] .archive > .page__title { color: #f4f4f5; }
 </div>
 
 <script>
+/* Links such as /publications/#2024-cci-poster open that paper */
+function openLinkedPaper() {
+  var paper = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (paper && paper.classList.contains("pub")) { paper.open = true; paper.scrollIntoView(); }
+}
+window.addEventListener("hashchange", openLinkedPaper);
+window.addEventListener("load", openLinkedPaper);
 document.querySelectorAll(".pub-cite").forEach(function (cite) {
   var box = cite.closest(".pub-more").querySelector(".pub-bib"), copy = box.querySelector(".pub-copy");
   cite.addEventListener("click", function () {
